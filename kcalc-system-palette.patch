@@ -1,0 +1,48 @@
+--- a/kcalc.cpp
++++ b/kcalc.cpp
+@@ -2535 +2535 @@
+-    KColorScheme schemeFonts(QPalette::Active, KColorScheme::Button);
++    const QPalette systemPalette = QApplication::palette();
+@@ -2540 +2540 @@
+-    const QColor numFontColor(KCalcSettings::followSystemTheme() ? schemeFonts.foreground().color() : KCalcSettings::numberFontsColor());
++    const QColor numFontColor(KCalcSettings::followSystemTheme() ? systemPalette.color(QPalette::Active, QPalette::ButtonText) : KCalcSettings::numberFontsColor());
+@@ -2545 +2545 @@
+-    const QColor funcFontColor(KCalcSettings::followSystemTheme() ? schemeFonts.foreground().color() : KCalcSettings::functionFontsColor());
++    const QColor funcFontColor(KCalcSettings::followSystemTheme() ? systemPalette.color(QPalette::Active, QPalette::ButtonText) : KCalcSettings::functionFontsColor());
+@@ -2550 +2550 @@
+-    const QColor statFontColor(KCalcSettings::followSystemTheme() ? schemeFonts.foreground().color() : KCalcSettings::statFontsColor());
++    const QColor statFontColor(KCalcSettings::followSystemTheme() ? systemPalette.color(QPalette::Active, QPalette::ButtonText) : KCalcSettings::statFontsColor());
+@@ -2555 +2555 @@
+-    const QColor hexFontColor(KCalcSettings::followSystemTheme() ? schemeFonts.foreground().color() : KCalcSettings::hexFontsColor());
++    const QColor hexFontColor(KCalcSettings::followSystemTheme() ? systemPalette.color(QPalette::Active, QPalette::ButtonText) : KCalcSettings::hexFontsColor());
+@@ -2560 +2560 @@
+-    const QColor memFontColor(KCalcSettings::followSystemTheme() ? schemeFonts.foreground().color() : KCalcSettings::memoryFontsColor());
++    const QColor memFontColor(KCalcSettings::followSystemTheme() ? systemPalette.color(QPalette::Active, QPalette::ButtonText) : KCalcSettings::memoryFontsColor());
+@@ -2565 +2565 @@
+-    const QColor opFontColor(KCalcSettings::followSystemTheme() ? schemeFonts.foreground().color() : KCalcSettings::operationFontsColor());
++    const QColor opFontColor(KCalcSettings::followSystemTheme() ? systemPalette.color(QPalette::Active, QPalette::ButtonText) : KCalcSettings::operationFontsColor());
+@@ -2570 +2570 @@
+-    const QColor coFontColor(KCalcSettings::followSystemTheme() ? schemeFonts.foreground().color() : KCalcSettings::constantsFontsColor());
++    const QColor coFontColor(KCalcSettings::followSystemTheme() ? systemPalette.color(QPalette::Active, QPalette::ButtonText) : KCalcSettings::constantsFontsColor());
+--- a/kcalc_display.cpp
++++ b/kcalc_display.cpp
+@@ -71 +71 @@
+-    KColorScheme schemeView(QPalette::Active, KColorScheme::View);
++    const QPalette systemPalette = QApplication::palette();
+@@ -75,2 +75,2 @@
+-    m_basePalette.setColor(QPalette::Text, KCalcSettings::followSystemTheme() ? schemeView.foreground().color() : KCalcSettings::foreColor());
+-    m_basePalette.setColor(QPalette::Base, KCalcSettings::followSystemTheme() ? schemeView.background().color() : KCalcSettings::backColor());
++    m_basePalette.setColor(QPalette::Text, KCalcSettings::followSystemTheme() ? systemPalette.color(QPalette::Active, QPalette::Text) : KCalcSettings::foreColor());
++    m_basePalette.setColor(QPalette::Base, KCalcSettings::followSystemTheme() ? systemPalette.color(QPalette::Active, QPalette::Base) : KCalcSettings::backColor());
+--- a/kcalc_history.cpp
++++ b/kcalc_history.cpp
+@@ -8,0 +9 @@
++#include <QApplication>
+@@ -102 +103 @@
+-    KColorScheme schemeView(QPalette::Active, KColorScheme::View);
++    const QPalette systemPalette = QApplication::palette();
+@@ -105,2 +106,2 @@
+-    pal.setColor(QPalette::Text, KCalcSettings::followSystemTheme() ? schemeView.foreground().color() : KCalcSettings::foreColor());
+-    pal.setColor(QPalette::Base, KCalcSettings::followSystemTheme() ? schemeView.background().color() : KCalcSettings::backColor());
++    pal.setColor(QPalette::Text, KCalcSettings::followSystemTheme() ? systemPalette.color(QPalette::Active, QPalette::Text) : KCalcSettings::foreColor());
++    pal.setColor(QPalette::Base, KCalcSettings::followSystemTheme() ? systemPalette.color(QPalette::Active, QPalette::Base) : KCalcSettings::backColor());
